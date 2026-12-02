@@ -11,6 +11,7 @@ declare module "serverless" {
 
         uv?: {
             enabled?: boolean;
+            layer?: boolean;
         };
     }
 }
@@ -19,6 +20,7 @@ export type PluginConfig = {
     enabled?: boolean;
     cacheDir?: string;
     cacheEnabled?: boolean;
+    layer?: boolean;
 };
 
 export type ServiceWithUv = {

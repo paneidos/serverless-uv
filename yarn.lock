@@ -3179,6 +3179,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/yauzl@npm:^3":
+  version: 3.4.0
+  resolution: "@types/yauzl@npm:3.4.0"
+  dependencies:
+    "@types/node": "npm:*"
+  checksum: 10c0/9992cf7bf129466016baa4e99e05ad524afe2ff6e5d84e7408f2a7123bc4af3b4bfb639237308574b80e7e435571b6e1af6113910d166e8ea8b80da422ba8ecb
+  languageName: node
+  linkType: hard
+
 "@types/yazl@npm:^3.3.1":
   version: 3.3.1
   resolution: "@types/yazl@npm:3.3.1"
@@ -8849,6 +8858,7 @@ __metadata:
     "@jest/globals": "npm:^30.5.2"
     "@types/cross-spawn": "npm:^6.0.6"
     "@types/serverless": "npm:^3"
+    "@types/yauzl": "npm:^3"
     "@types/yazl": "npm:^3.3.1"
     babel-jest: "npm:^30.5.2"
     cross-spawn: "npm:^7.0.6"
@@ -8858,6 +8868,7 @@ __metadata:
     serverless: "npm:^3"
     ts-jest: "npm:^29.4.15"
     typescript: "npm:^5"
+    yauzl: "npm:^3.4.0"
     yazl: "npm:^3.3.1"
   languageName: unknown
   linkType: soft
@@ -10355,7 +10366,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yauzl@npm:^3.3.0":
+"yauzl@npm:^3.3.0, yauzl@npm:^3.4.0":
   version: 3.4.0
   resolution: "yauzl@npm:3.4.0"
   dependencies:

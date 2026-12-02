@@ -37,6 +37,7 @@
     "@jest/globals": "^30.5.2",
     "@types/cross-spawn": "^6.0.6",
     "@types/serverless": "^3",
+    "@types/yauzl": "^3",
     "@types/yazl": "^3.3.1",
     "babel-jest": "^30.5.2",
     "jest": "^30.5.2",
@@ -49,6 +50,7 @@
   "dependencies": {
     "cross-spawn": "^7.0.6",
     "env-paths": "^4.0.0",
+    "yauzl": "^3.4.0",
     "yazl": "^3.3.1"
   }
 }

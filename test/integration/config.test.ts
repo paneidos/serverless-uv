@@ -100,7 +100,7 @@ describe("building requirements", () => {
             custom: { uv: { enabled: false } },
             functions: { hello: { handler: "handler.hello" } },
         });
-        await uvPlugin(project).buildRequirements();
+        await uvPlugin(project).addRequirements();
         expect(project.service.functions.hello.layers).toBeUndefined();
         expect(project.service.layers).toEqual({});
     });
@@ -111,7 +111,7 @@ describe("building requirements", () => {
                 hello: { handler: "handler.hello", uv: { enabled: false } },
             },
         });
-        await uvPlugin(project).buildRequirements();
+        await uvPlugin(project).addRequirements();
         expect(project.service.functions.hello.layers).toBeUndefined();
         expect(project.service.layers).toEqual({});
     });
@@ -138,7 +138,7 @@ describe("building a layer", () => {
         const project = await slsProject(serviceDir, {
             functions: { hello: { handler: "handler.hello" } },
         });
-        await uvPlugin(project).buildRequirements();
+        await uvPlugin(project).addRequirements();
 
         expect(project.service.layers.uvpython313amd64).toMatchObject({
             architecture: "x86_64",
@@ -182,7 +182,7 @@ describe("building a layer twice", () => {
             const project = await slsProject(serviceDir, {
                 functions: { hello: { handler: "handler.hello" } },
             });
-            await uvPlugin(project).buildRequirements();
+            await uvPlugin(project).addRequirements();
             return fs.readlink(
                 path.join(serviceDir, ".serverless", "uvpython313amd64.zip"),
             );
