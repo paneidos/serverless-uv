@@ -28,6 +28,12 @@ functions:
   hello:
     uv:
       enabled: false
+
+webFunctions:
+  django:
+    runtime: python3.15
+    uv:
+      enabled: false
 ```
 
 _Note:_ the function is skipped if its runtime is not python.
@@ -35,8 +41,27 @@ _Note:_ the function is skipped if its runtime is not python.
 You can also selectively enable uv for certain functions by disabling globally:
 
 ```
-uv:
-  enabled: false
+custom:
+  uv:
+    enabled: false
+```
+
+### Layers
+
+All event functions are configured to use layers by default, with an option to package dependencies in the source zip instead.
+Web functions only support the latter approach and have no configuration.
+
+You can enable/disable the use of layers globally or per function:
+
+```
+custom:
+  uv:
+    layer: false
+
+functions:
+  hello:
+    uv:
+      layer: true
 ```
 
 ## Architecture
