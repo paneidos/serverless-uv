@@ -23,14 +23,48 @@ export type PluginConfig = {
     layer?: boolean;
 };
 
-export type ServiceWithUv = {
+export type ServiceArchitecture = {
     provider: Service["provider"] & {
         architecture?: Architecture;
     };
+};
 
+type WebFunctionDefinition = {
+    runtime?: string;
+    entryPoint?: string;
+
+    uv?: {
+        enabled?: boolean;
+    };
+};
+
+export type ServiceWebFunctions = {
+    webFunctions?: Record<string, WebFunctionDefinition>;
+
+    getAllWebFunctions(): string[];
+    getWebFunction(name: string): WebFunctionDefinition | undefined;
+};
+
+export type ServiceWithUv = Service & {
     custom: Service["custom"] & { uv: PluginConfig };
-} & Service;
+} & ServiceArchitecture &
+    ServiceWebFunctions;
 
 export type ServerlessWithUv = Serverless & {
     service?: ServiceWithUv;
+
+    configSchemaHandler: Serverless["configSchemaHandler"] & {
+        schema: {
+            properties: {
+                webFunctions?: {
+                    patternProperties: Record<
+                        string,
+                        {
+                            properties: Record<string, unknown>;
+                        }
+                    >;
+                };
+            };
+        };
+    };
 };

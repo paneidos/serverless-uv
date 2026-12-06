@@ -69,6 +69,22 @@ class UVPlugin implements Plugin {
                 },
             },
         });
+        if (
+            this.serverless.configSchemaHandler.schema.properties
+                .webFunctions != null
+        ) {
+            for (const subSchema of Object.values(
+                this.serverless.configSchemaHandler.schema.properties
+                    .webFunctions.patternProperties,
+            )) {
+                subSchema.properties.uv = {
+                    type: "object",
+                    properties: {
+                        enabled: { type: "boolean" },
+                    },
+                };
+            }
+        }
     }
 
     get serviceName(): string {
@@ -304,6 +320,33 @@ class UVPlugin implements Plugin {
                         artifactsWithRequirements.set(targetKey, files);
                     }
                 }
+            }
+        }
+
+        if (this.serverless.service.getAllWebFunctions != null) {
+            const webFunctionNames =
+                this.serverless.service.getAllWebFunctions();
+            for (const functionName of webFunctionNames) {
+                const func =
+                    this.serverless.service.getWebFunction(functionName);
+                if (
+                    func == null ||
+                    !(func.uv?.enabled ?? defaultEnabled) ||
+                    !func.runtime?.startsWith("python")
+                ) {
+                    continue;
+                }
+                const runtime = func.runtime ?? defaultRuntime;
+                const architecture = "arm64";
+                const targetKey = `${runtime}:${architecture}`;
+                targets.set(targetKey, [runtime, architecture]);
+                const artifactName =
+                    this.aws.naming.getWebFunctionArtifactName(functionName);
+                const files =
+                    artifactsWithRequirements.get(targetKey) ??
+                    new Set<string>();
+                files.add(artifactName);
+                artifactsWithRequirements.set(targetKey, files);
             }
         }
 
